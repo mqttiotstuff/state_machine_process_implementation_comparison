@@ -1,0 +1,28 @@
+# Build artifacts
+build_static/
+*.luastatic.c
+*.a
+*.o
+deps/
+.lua_bundler_deps/
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+*.md
+!README.md
+
+# Examples and tests
+examples/
+test_*.lua
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
+

@@ -1,0 +1,26 @@
+# MQTT credentials
+.mqtt_password
+*.password
+*.secret
+
+# Build artifacts
+build_static/
+*.luastatic.c
+*.a
+*.o
+deps/
+.lua_bundler_deps/
+bedroom_presence_monitor
+main
+socket/
+
+# Compiled Lua
+compiled/*.luac
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

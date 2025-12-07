@@ -1,0 +1,46 @@
+[package]
+name = "bedroom_presence_monitor"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# MQTT client
+rumqttc = { version = "0.21", default-features = false }
+
+# Async runtime - optimized features (reduced from "full")
+tokio = { version = "1.35", features = ["rt-multi-thread", "sync", "time", "macros"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Date/time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# CLI
+clap = { version = "4.4", features = ["derive"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Expression parser - rhai scripting engine
+# Note: default-features=false with only_i32 breaks functionality
+# Keeping default features for now (still reduced from full due to LTO/strip)
+rhai = "1.19"
+# Regex still needed for condition transformation
+regex = "1.10"
+
+[dev-dependencies]
+tokio-test = "0.4"
+
+[profile.release]
+# Optimize for binary size
+opt-level = "z"      # Optimize for size (vs speed)
+lto = true           # Link-Time Optimization (reduces size significantly)
+strip = true         # Strip debug symbols
+codegen-units = 1    # Better optimization (slower compile, smaller binary)

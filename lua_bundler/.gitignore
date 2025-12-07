@@ -1,0 +1,16 @@
+# Build artifacts
+build_static/
+*.luastatic.c
+*.a
+*.o
+
+# Temporary files
+.lua_bundler_deps/
+deps/
+
+# Configuration (user-specific)
+config.sh
+
+# Binaries
+*_app
+*_binary

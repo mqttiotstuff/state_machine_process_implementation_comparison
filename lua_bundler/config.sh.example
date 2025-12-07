@@ -1,0 +1,101 @@
+#!/bin/bash
+# Configuration file for Lua Bundler
+# Copy this to config.sh and edit with your project details
+
+# ============================================================================
+# Project Configuration
+# ============================================================================
+
+# Project name (used for output binary)
+PROJECT_NAME="my_lua_app"
+
+# Lua version (5.1, 5.2, 5.3, 5.4)
+LUA_VERSION="5.3"
+
+# Main entry point file (relative to OUTPUT_DIR)
+# This file MUST be first in the file list for luastatic
+MAIN_FILE="main.lua"
+
+# Output directory (where binary will be placed, relative to bundler directory)
+OUTPUT_DIR=".."
+
+# ============================================================================
+# Application Files
+# ============================================================================
+# List all your application Lua files (relative to OUTPUT_DIR)
+# These will be embedded in the binary
+
+APP_FILES=(
+    "lib/module1.lua"
+    "lib/module2.lua"
+    "lib/utils.lua"
+)
+
+# ============================================================================
+# Pure Lua Dependencies
+# ============================================================================
+# List LuaRocks packages that are pure Lua (no C extensions)
+# These will be automatically extracted and embedded
+
+LUA_DEPS=(
+    "dkjson"      # JSON encoding/decoding
+    # "lpeg"      # Parsing library (if pure Lua version)
+)
+
+# ============================================================================
+# C Extension Dependencies
+# ============================================================================
+# List LuaRocks packages that have C extensions
+# These will be compiled as static libraries and linked into the binary
+# Set BUILD_STATIC_EXTENSIONS=true to enable
+
+C_EXT_DEPS=(
+    "luasocket"   # Network library (socket.core)
+    # "lua-cjson" # JSON library (C implementation)
+)
+
+# ============================================================================
+# Build Options
+# ============================================================================
+
+# Build C extensions as static libraries (recommended for portability)
+BUILD_STATIC_EXTENSIONS=true
+
+# Clean temporary files after build
+CLEAN_AFTER_BUILD=true
+
+# Optimization level (empty, -O2, -Os)
+OPTIMIZATION="-Os"
+
+# Strip debug symbols from binary (reduces size)
+STRIP_BINARY=true
+
+# ============================================================================
+# Advanced Options
+# ============================================================================
+
+# Custom Lua library path (if not in standard location)
+# LUA_LIB="/usr/lib/x86_64-linux-gnu/liblua5.3.a"
+
+# Custom Lua include path (if not in standard location)
+# LUA_INCLUDE="/usr/include/lua5.3"
+
+# Additional linker flags
+# EXTRA_LDFLAGS="-lssl -lcrypto"
+
+# Additional compiler flags
+# EXTRA_CFLAGS="-Wall -Wextra"
+
+# ============================================================================
+# Module Aliases
+# ============================================================================
+# Map short module names to embedded names
+# This is used by setup_modules.lua
+# Format: "short_name:embedded_name"
+
+MODULE_ALIASES=(
+    "mqtt:deps.mqtt.init"
+    "dkjson:deps.dkjson"
+    # "cjson:deps.cjson"
+)
+

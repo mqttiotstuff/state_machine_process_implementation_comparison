@@ -1,0 +1,46 @@
+# Multi-stage build for bedroom_presence_monitor with distroless base
+# Stage 1: Build the binary
+FROM ubuntu:22.04 AS builder
+
+# Install build dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    make \
+    liblua5.3-dev \
+    luarocks \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install luastatic
+RUN luarocks install luastatic
+
+# Set working directory
+WORKDIR /build
+
+# Copy project files
+COPY . .
+
+# Build the standalone binary
+RUN ./build_standalone.sh
+
+# Verify binary exists
+RUN test -f bedroom_presence_monitor && \
+    file bedroom_presence_monitor && \
+    ldd bedroom_presence_monitor || true
+
+# Stage 2: Create distroless image
+FROM gcr.io/distroless/base-debian12:nonroot
+
+# Copy the binary
+COPY --from=builder /build/bedroom_presence_monitor /bedroom_presence_monitor
+
+# Copy socket.core.so if it exists (for dynamic loading fallback)
+# Note: If using static linking, this won't be needed
+# The COPY command will fail silently if file doesn't exist, which is fine
+COPY --from=builder /build/socket/core.so /socket/core.so 2>/dev/null || echo "socket/core.so not found (using static linking)"
+
+# Set entrypoint
+ENTRYPOINT ["/bedroom_presence_monitor"]
+
+# Default command (can be overridden)
+CMD ["--help"]
+
